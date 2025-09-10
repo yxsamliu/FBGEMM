@@ -85,6 +85,8 @@ if(HIP_FOUND)
   #list(APPEND HIP_CXX_FLAGS -adhln)
   list(APPEND HIP_CXX_FLAGS -save-temps)
   list(APPEND HIP_CXX_FLAGS -fverbose-asm)
+  list(APPEND HIP_CXX_FLAGS -mllvm)
+  list(APPEND HIP_CXX_FLAGS -amdgpu-vector-idiom-enable=1)
 
 
   set(HIP_HCC_FLAGS ${HIP_CXX_FLAGS})
