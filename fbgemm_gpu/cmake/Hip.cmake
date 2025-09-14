@@ -78,13 +78,15 @@ if(HIP_FOUND)
   list(APPEND HIP_CXX_FLAGS -mf16c)
   list(APPEND HIP_CXX_FLAGS -mfma)
   list(APPEND HIP_CXX_FLAGS -std=c++20)
-  list(APPEND HIP_CXX_FLAGS -g)
-  list(APPEND HIP_CXX_FLAGS -ggdb)
+  #list(APPEND HIP_CXX_FLAGS -g)
+  #list(APPEND HIP_CXX_FLAGS -ggdb)
 
  # list(APPEND HIP_CXX_FLAGS -Wa,-adhln)
   #list(APPEND HIP_CXX_FLAGS -adhln)
   list(APPEND HIP_CXX_FLAGS -save-temps)
   list(APPEND HIP_CXX_FLAGS -fverbose-asm)
+  list(APPEND HIP_CXX_FLAGS -mllvm)
+  list(APPEND HIP_CXX_FLAGS -debug-only=amdgpu-vector-idiom)
 
 
   set(HIP_HCC_FLAGS ${HIP_CXX_FLAGS})
